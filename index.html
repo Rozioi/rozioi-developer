@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waifu Viewer Pro</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: var(--bg-color, #121212);
+      color: var(--text-color, #fff);
+      text-align: center;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      user-select: none;
+    }
+    .btn, .form-select {
+      margin-top: 20px;
+    }
+    #quote {
+      font-style: italic;
+      margin-top: 15px;
+      min-height: 24px;
+    }
+    #favorites {
+      margin-top: 30px;
+      text-align: left;
+      max-height: 250px;
+      overflow-y: auto;
+      border-top: 1px solid #555;
+      padding-top: 10px;
+    }
+    #favorites img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    #favorites img:hover {
+      border-color: var(--btn-primary, #0d6efd);
+    }
+    .dark-mode {
+      --bg-color: #121212;
+      --text-color: #eee;
+      --btn-primary: #bb86fc;
+      --btn-secondary: #03dac6;
+    }
+    .light-mode {
+      --bg-color: #fff;
+      --text-color: #121212;
+      --btn-primary: #0d6efd;
+      --btn-secondary: #6c757d;
+    }
+
+    /* Поддержка: фиксированная панель */
+    #supportBar {
+      position: fixed;
+      bottom: 0;
+      left: 0; right: 0;
+      background-color: #0d6efd;
+      color: white;
+      font-weight: 600;
+      padding: 12px 20px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      z-index: 1050;
+      transition: background-color 0.3s;
+    }
+    #supportBar:hover {
+      background-color: #084298;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ Привет, <span id="username">гость</span>!</h1>
+
+  <select class="form-select" id="tag-select" aria-label="Выбор категории">
+      <option value="hentai">hentai</option>
+    <option value="waifu">waifu</option>
+    <option value="ass">ass</option>
+    <option value="ero">ero</option>
+    <option value="milf">milf</option>
+    <option value="oral">oral</option>
+    <option value="paizuri">paizuri</option>
+    <option value="ecchi">ecchi</option>
+    <option value="uniform">uniform</option>
+  </select>
+
+  <img id="waifu-img" src="" alt="waifu" draggable="false" />
+  <div id="quote"></div>
+
+  <div class="d-flex justify-content-center gap-2 flex-wrap">
+    <button id="btn-more" class="btn btn-primary">🎲 Ещё</button>
+    <button id="btn-favorite" class="btn btn-success">⭐ В избранное</button>
+    <button id="btn-share" class="btn btn-info">📤 Поделиться</button>
+  </div>
+
+  <h3 class="mt-4">Избранное</h3>
+  <div id="favorites"></div>
+  <button id="btn-clear-favorites" class="btn btn-danger mt-2">Очистить избранное</button>
+
+  <!-- Поддержка -->
+  <div id="supportBar">💖 Поддержать автора</div>
+
+  <!-- Модальное окно поддержки -->
+  <div class="modal fade" id="supportModal" tabindex="-1" aria-labelledby="supportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="supportModalLabel">Поддержка автора</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p>Спасибо за вашу поддержку! Вот мой QR-код для оплаты:</p>
+          <img src="image/qr-code.jpg" alt="QR-код для поддержки" style="max-width: 200px; margin-bottom: 10px;" />
+          <p>Или перейдите по ссылке:<br />
+              <a href="https://t.me/send?start=IV5PRdrVQ33q" target="_blank" rel="noopener noreferrer" style="color: #0d6efd; font-weight: 600;">
+                https://t.me/send?start=IV5PRdrVQ33q
+              </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tg = Telegram.WebApp;
+    const user = tg.initDataUnsafe?.user;
+
+    // Приветствие
+    document.getElementById('username').textContent = user?.first_name ?? 'гость';
+
+    // Тема из Telegram
+    function applyTheme() {
+      if (tg.themeParams.bg_color === "#ffffff" || tg.themeParams.bg_color === "#fff") {
+        document.body.classList.remove('dark-mode');
+        document.body.classList.add('light-mode');
+      } else {
+        document.body.classList.remove('light-mode');
+        document.body.classList.add('dark-mode');
+      }
+    }
+    applyTheme();
+
+    const quotes = [
+      "Ты только посмотри на это...",
+      "Новая вайфу подъехала ❤️",
+      "Это лучшее, что ты увидишь сегодня!",
+      "Твой идеал анимешки здесь!",
+      "Добавь в избранное, чтобы не потерять!",
+      "Снова эта красотка 😍",
+      "Вайфу на любой вкус!",
+      "Давай ещё картинку!",
+    ];
+
+    const waifuImg = document.getElementById("waifu-img");
+    const quoteEl = document.getElementById("quote");
+    const tagSelect = document.getElementById("tag-select");
+    const favoritesEl = document.getElementById("favorites");
+
+    let currentImageUrl = null;
+
+    // Загрузка изображения из API
+    async function loadImage() {
+      const tag = tagSelect.value;
+      try {
+        const res = await fetch(`https://api.waifu.im/search?included_tags=${tag}`);
+        const data = await res.json();
+        const imgUrl = data.images[0]?.url;
+        if (imgUrl) {
+          waifuImg.src = imgUrl;
+          currentImageUrl = imgUrl;
+          showRandomQuote();
+        }
+      } catch (err) {
+        console.error("Ошибка загрузки изображения:", err);
+        quoteEl.textContent = "Не удалось загрузить изображение.";
+      }
+    }
+
+    // Рандом фразы
+    function showRandomQuote() {
+      const idx = Math.floor(Math.random() * quotes.length);
+      quoteEl.textContent = quotes[idx];
+    }
+
+    // Избранное хранится в localStorage
+    function loadFavorites() {
+      const favs = JSON.parse(localStorage.getItem('waifuFavorites') || "[]");
+      return favs;
+    }
+    function saveFavorites(favs) {
+      localStorage.setItem('waifuFavorites', JSON.stringify(favs));
+    }
+    function renderFavorites() {
+      const favs = loadFavorites();
+      favoritesEl.innerHTML = '';
+      if (favs.length === 0) {
+        favoritesEl.textContent = 'Пусто 😢';
+        return;
+      }
+      favs.forEach(url => {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = "Избранное вайфу";
+        img.title = "Клик для просмотра";
+        img.addEventListener('click', () => {
+          waifuImg.src = url;
+          currentImageUrl = url;
+          showRandomQuote();
+        });
+        favoritesEl.appendChild(img);
+      });
+    }
+
+    // Добавить в избранное
+    function addFavorite() {
+      if (!currentImageUrl) return;
+      const favs = loadFavorites();
+      if (!favs.includes(currentImageUrl)) {
+        favs.push(currentImageUrl);
+        saveFavorites(favs);
+        renderFavorites();
+      }
+    }
+
+    // Очистить избранное
+    function clearFavorites() {
+      localStorage.removeItem('waifuFavorites');
+      renderFavorites();
+    }
+
+    // Поделиться (через Telegram)
+    function shareImage() {
+      if (!tg?.shareData) {
+        alert("Извините, поделиться можно только внутри Telegram WebApp.");
+        return;
+      }
+      if (!currentImageUrl) return;
+
+      try {
+        tg.sendData(JSON.stringify({ share: currentImageUrl }));
+      } catch(e) {
+        alert("Поделиться не удалось.");
+      }
+    }
+
+    // Слушатели
+    document.getElementById("btn-more").addEventListener("click", loadImage);
+    document.getElementById("btn-favorite").addEventListener("click", addFavorite);
+    document.getElementById("btn-clear-favorites").addEventListener("click", clearFavorites);
+    document.getElementById("btn-share").addEventListener("click", shareImage);
+    tagSelect.addEventListener("change", loadImage);
+
+    // Поддержка - открытие модального окна
+    const supportBar = document.getElementById('supportBar');
+    const supportModalEl = document.getElementById('supportModal');
+    const supportModal = new bootstrap.Modal(supportModalEl);
+
+    supportBar.addEventListener('click', () => {
+      supportModal.show();
+    });
+
+    // Старт
+    renderFavorites();
+    loadImage();
+  </script>
+</body>
+</html>
