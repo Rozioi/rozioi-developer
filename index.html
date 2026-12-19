@@ -14,10 +14,6 @@
             property="og:description"
             content="Игры, магазины и образовательные платформы. Шесть кейсов и каталог работ."
         />
-        <link
-            rel="icon"
-            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='%232d4aff' fill-rule='evenodd' d='M3 0H9V1H10V2H11V3H12V10H11V9H9V10H3V9H1V10H0V3H1V2H2V1H3ZM3 4V6H5V4ZM7 4V6H9V4Z'/%3E%3C/svg%3E"
-        />
         <!-- Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -275,8 +271,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .plain:hover,
             .github:hover,
             .sources a:hover,
-            .bottom a:hover,
-            #featureLink:hover {
+            .bottom a:hover {
                 color: var(--blue);
             }
             .brand {
@@ -284,17 +279,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 font-weight: 800;
                 letter-spacing: -0.08em;
                 gap: 10px;
-            }
-            .ghost {
-                color: var(--blue);
-                width: 35px;
-            }
-            .brand:hover .ghost {
-                transform: translateY(-3px);
-            }
-            .github b,
-            .plain b {
-                font: 21px/1 Arial;
             }
             .github {
                 border: 1px solid #b0b0af;
@@ -323,10 +307,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 animation: arrive 0.65s ease-out;
             }
             .signature {
-                width: 98%;
-                max-width: 660px;
-                margin: 0 0 clamp(26px, 2.8vw, 42px);
-                overflow: visible;
+                display: block;
+                font:
+                    800 min(15.7vw, 242px)/0.93 Manrope,
+                    sans-serif;
+                letter-spacing: -0.088em;
+                margin: 0 0 clamp(28px, 2.8vw, 44px) -0.052em;
             }
             .role {
                 display: block;
@@ -364,10 +350,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .primary:hover {
                 background: #1232d9;
                 transform: translateY(-3px);
-            }
-            .primary span,
-            .primary b {
-                font: 22px Arial;
             }
             .plain {
                 font-size: 16px;
@@ -529,14 +511,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 border-color: var(--blue);
                 color: white;
                 background: var(--blue);
-            }
-            #featureLink {
-                font-size: 18px;
-                font-weight: 800;
-                letter-spacing: -0.045em;
-                min-width: 125px;
-                text-align: center;
-                padding: 10px 0;
             }
             #feature.trinity .orb {
                 background-color: #b9e8fb;
@@ -720,7 +694,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .project {
                 display: grid;
                 align-items: center;
-                grid-template-columns: 32px 32% 1fr 15% 30px;
+                grid-template-columns: 32px 32% 1fr 15%;
                 gap: 18px;
                 text-align: left;
                 width: 100%;
@@ -746,9 +720,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 color: #515257;
                 font-size: 16px;
             }
-            .project i {
-                font: 23px Arial;
-            }
             .project:hover {
                 color: var(--blue);
                 background: #eff1fd;
@@ -770,9 +741,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             .ending {
                 gap: 30px;
-            }
-            .ending .ghost {
-                width: clamp(60px, 8vw, 120px);
             }
             .bottom {
                 justify-content: space-between;
@@ -917,7 +885,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     font-size: 15px;
                 }
                 .project {
-                    grid-template-columns: 28px 33% 1fr 30px;
+                    grid-template-columns: 28px 33% 1fr;
                 }
                 .project em {
                     display: none;
@@ -990,9 +958,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 .brand {
                     font-size: 25px;
                 }
-                .brand .ghost {
-                    width: 28px;
-                }
                 .github {
                     padding-inline: 13px;
                 }
@@ -1043,9 +1008,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     font-size: clamp(24px, 6.6vw, 36px);
                 }
                 .signature {
-                    width: 93%;
-                    max-width: 365px;
-                    margin-bottom: 22px;
+                    font-size: min(33.5vw, 160px);
+                    margin-bottom: 24px;
                 }
                 .hero .actions {
                     flex-direction: row;
@@ -1064,9 +1028,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
                 .hero .plain {
                     gap: 4px;
-                }
-                .hero .plain b {
-                    font-size: 17px;
                 }
                 .art {
                     width: min(100%, 470px);
@@ -1119,7 +1080,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     width: 100%;
                 }
                 .project {
-                    grid-template-columns: 24px 1fr 22px;
+                    grid-template-columns: 24px 1fr;
                     gap: 5px 10px;
                     padding-block: 16px;
                 }
@@ -1131,18 +1092,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     grid-column: 2;
                     font-size: 14px;
                 }
-                .project i {
-                    grid-column: 3;
-                    grid-row: 1/3;
-                }
                 .project small {
                     font-size: 12px;
                 }
                 h2 {
                     font-size: clamp(40px, 10vw, 62px);
-                }
-                .ending .ghost {
-                    width: 40px;
                 }
                 .ending {
                     gap: 14px;
@@ -1177,10 +1131,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     bottom: 6px;
                 }
                 .screen > #nextShot {
-                    right: calc(50% - 60px);
+                    right: calc(50% - 95px);
                 }
                 .screen > #prevShot {
-                    left: calc(50% - 60px);
+                    left: calc(50% - 95px);
                 }
                 #zoom {
                     width: min(86vw, calc((96svh - 135px) * 0.474));
@@ -1200,9 +1154,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     padding: 0 12px;
                     gap: 6px;
                 }
-                .primary span {
-                    font-size: 17px;
-                }
                 .skills {
                     gap: 10px 11px;
                     font-size: 14px;
@@ -1214,9 +1165,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     gap: 6px;
                     font-size: 22px;
                 }
-                .brand .ghost {
-                    width: 23px;
-                }
                 .hero .intro p {
                     font-size: 15px;
                 }
@@ -1226,9 +1174,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 .hero {
                     padding-top: 32px;
                 }
-                .hero .plain b {
-                    display: none;
-                }
             }
             @media (prefers-reduced-motion: reduce) {
                 * {
@@ -1237,24 +1182,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     animation: none !important;
                 }
             }
+
+            .switcher button {
+                font-weight: 750;
+                font-size: 16px;
+                letter-spacing: -0.035em;
+                color: #62646f;
+                min-height: 44px;
+                padding: 0 6px;
+                position: relative;
+            }
+            .switcher button[aria-pressed="true"],
+            .switcher button:hover {
+                color: var(--blue);
+            }
+            .switcher button[aria-pressed="true"]:after {
+                content: "";
+                position: absolute;
+                inset: auto 6px 3px;
+                height: 2px;
+                background: currentColor;
+            }
+            .pager .round,
+            .screen .round {
+                border-radius: 24px;
+                width: auto;
+                min-width: 84px;
+                font:
+                    700 14px Manrope,
+                    sans-serif;
+                padding-inline: 14px;
+            }
+            .project em {
+                text-align: right;
+            }
+            @media (max-width: 380px) {
+                .pager {
+                    gap: 7px;
+                }
+                .pager .round {
+                    min-width: 72px;
+                    padding-inline: 10px;
+                }
+                .pager span {
+                    font-size: 12px;
+                }
+            }
         </style>
     </head>
     <body id="top">
         <a class="skip" href="#main">К содержанию</a>
         <header class="wrap">
-            <a class="brand" href="#top"
-                ><svg
-                    aria-hidden="true"
-                    class="ghost"
-                    viewBox="0 0 12 10"
-                    fill="currentColor"
-                    shape-rendering="crispEdges"
-                >
-                    <path
-                        d="M3 0h1v1h-1ZM4 0h1v1h-1ZM5 0h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM2 1h1v1h-1ZM3 1h1v1h-1ZM4 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM7 1h1v1h-1ZM8 1h1v1h-1ZM9 1h1v1h-1ZM1 2h1v1h-1ZM2 2h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM5 2h1v1h-1ZM6 2h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM5 3h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1ZM11 3h1v1h-1ZM0 4h1v1h-1ZM1 4h1v1h-1ZM2 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM9 4h1v1h-1ZM10 4h1v1h-1ZM11 4h1v1h-1ZM0 5h1v1h-1ZM1 5h1v1h-1ZM2 5h1v1h-1ZM5 5h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM10 5h1v1h-1ZM11 5h1v1h-1ZM0 6h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM5 6h1v1h-1ZM6 6h1v1h-1ZM7 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM10 6h1v1h-1ZM11 6h1v1h-1ZM0 7h1v1h-1ZM1 7h1v1h-1ZM2 7h1v1h-1ZM3 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM6 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM9 7h1v1h-1ZM10 7h1v1h-1ZM11 7h1v1h-1ZM0 8h1v1h-1ZM1 8h1v1h-1ZM3 8h1v1h-1ZM4 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM8 8h1v1h-1ZM10 8h1v1h-1ZM11 8h1v1h-1ZM0 9h1v1h-1ZM4 9h1v1h-1ZM5 9h1v1h-1ZM6 9h1v1h-1ZM7 9h1v1h-1ZM11 9h1v1h-1Z"
-                    /></svg
-                >rozioi</a
-            >
+            <a class="brand" href="#top">rozioi</a>
             <nav aria-label="Разделы">
                 <a href="#cases">Кейсы</a
                 ><a href="#projects">Все работы<sup>47</sup></a
@@ -1265,38 +1244,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 class="github"
                 target="_blank"
                 rel="noopener"
-                >GitHub <b>↗</b></a
+                >GitHub</a
             >
         </header>
         <main id="main">
             <section class="hero wrap" aria-label="Обо мне">
                 <div class="intro">
                     <h1>
-                        <span class="sr">rozioi</span
-                        ><svg
-                            viewBox="0 0 64 16"
-                            aria-hidden="true"
-                            class="signature"
-                            fill="currentColor"
-                            fill-rule="evenodd"
-                        >
-                            <defs>
-                                <path
-                                    id="o"
-                                    d="M2 4H10V5H11V6H12V14H11V15H10V16H2V15H1V14H0V6H1V5H2ZM4 7V13H8V7Z"
-                                />
-                            </defs>
-                            <path d="M0 4H4V6H5V5H6V4H10V8H6V9H4V16H0Z" />
-                            <use href="#o" x="11" />
-                            <path
-                                d="M24 4H35V8H34V9H33V10H32V11H31V12H30V13H35V16H24V12H25V11H26V10H27V9H28V8H29V7H24Z"
-                            />
-                            <path d="M37 5H41V16H37ZM57 5H61V16H57Z" />
-                            <use href="#o" x="43" />
-                            <path
-                                fill="var(--blue)"
-                                d="M37 0H41V3H37ZM57 0H61V3H57Z"
-                            /></svg
+                        <span class="signature">rozioi</span
                         ><span class="role">Fullstack-разработчик</span>
                     </h1>
                     <p>
@@ -1305,10 +1260,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         и серверную часть на Node.js.
                     </p>
                     <div class="actions">
-                        <a class="primary" href="#cases"
-                            >Смотреть кейсы <span>↓</span></a
+                        <a class="primary" href="#cases">Смотреть кейсы</a
                         ><a class="plain" href="https://t.me/rozioi"
-                            >Написать в Telegram <b>↗</b></a
+                            >Написать в Telegram</a
                         >
                     </div>
                 </div>
@@ -1365,24 +1319,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjciIGhlaWdodD0iMTI3IiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMTI3IDEyNyI+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTQwLjgyIDBoNDUuMzZ2NC41M2g5LjA4djQuNTRoOS4wN3Y0LjU0aDQuNTJ2NC41NWw0LjU0LS4wMXY0LjUyaDQuNTR2OS4wN2g0LjV2OS4wOEgxMjd2NDUuMzZoLTQuNTZ2OS4wOGgtNC41MXY5LjA3aC00LjU0djQuNTJoLTQuNTR2NC41NGgtNC41MnY0LjU0aC05LjA3djQuNTRoLTkuMDhWMTI3SDQwLjgydi00LjUzaC05LjA4di00LjU0aC05LjA3di00LjU0aC00LjUydi00LjU0aC00LjU0di00LjUySDkuMDd2LTkuMDdoLTQuNXYtOS4wOEgwVjQwLjgyaDQuNTdjLS4wNi0yLjk0IDAtNi4xMSAwLTkuMDhoNC41di05LjA3aDQuNTR2LTQuNTJoNC41NFYxMy42aDQuNTJWOS4wN2g5LjA3VjQuNTNoOS4wOHoiLz48cGF0aCBmaWxsPSIjOTg5ODk4IiBkPSJNMTIyLjQ0IDQwLjgySDEyN3Y0NS4zNmgtOS4wN3Y5LjA4aC05LjA4di00LjU0aC00LjUydi0zNi4zaDQuNTJ2LTkuMDVoOS4wOHY0LjU1aDQuNXoiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTIyLjQ0IDQwLjgySDEyN3Y0NS4zNmgtNC41NlY1NC40M2gtNC41MnYtNC41bDQuNTItLjAxem0tOS4wNSA0LjU1aDQuNTN2NC41NWgtNC41M3oiLz48cGF0aCBmaWxsPSIjZTFlMWUxIiBkPSJNOS4wOSA3Ny4xaDkuMDd2NC41Nmg0LjU0djQuNTJoNC40M2MwLTEuMjgtLjA3LTMuMy4wNy00LjUyLjEzIDEgLjA2IDMuNDEuMDYgNC41MS44MiAwIDMuODUtLjA3IDQuNS4wOHYyNy4xNGgtOS4wN3YtNC41NGgtOS4wOHYtNC41Mkg5LjA3di05LjA3aC00LjV2LTkuMDhMOSA4Ni4yYy4xOC0uNzUuMS03LjgxLjA5LTkuMSIvPjxwYXRoIGZpbGw9IiM5ODk4OTgiIGQ9Ik00LjU3IDg2LjE4IDkgODYuMmwuMS4xNmMuMTQuNzQuMDggMy41LjA3IDQuMzdoNC40OHY0LjU0aDQuNTJ2NC41aDQuNTJ2NC41N2g0LjU2djQuNTJoNC41djQuNTRIMjIuN3YtNC41NGgtOS4wOHYtNC41Mkg5LjA3di05LjA3aC00LjV6Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTQuNTcgODYuMTggOSA4Ni4ybC4xLjE2Yy0uMDkgMi45NCAwIDUuOTYtLjAxIDguOWg0LjU2djkuMDhoNC41MXY0LjUySDEzLjZ2LTQuNTJIOS4wN3YtOS4wN2gtNC41eiIvPjxwYXRoIGZpbGw9IiNlNmU2ZTYiIGQ9Ik0zMS43NiA4Ni4yNXY0LjQ2aC00LjV2LTQuMzhjMS4xNSAwIDMuNDUuMDcgNC41LS4wOE0wIDQwLjgyaDQuNTdsLjAxIDkuMWg0LjVWNTloNC41N3Y0LjUxaDQuNTF2OS4wOWg0LjUzdjkuMDdoNC41Yy0uMTMgMS4yMi0uMDcgMy4yNC0uMDYgNC41MkgyMi43di00LjUyaC00LjU0Vjc3LjFIOS4xYzAgMS4yOS4xIDguMzUtLjEgOS4xSDB6Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTAgNDAuODJoNC41N2wuMDEgOS4xaDQuNXY0LjVoLTQuNXYyMWMwIDMuNS4wOCA3LjI5IDAgMTAuNzZIMHoiLz48cGF0aCBmaWxsPSIjZTFlMWUxIiBkPSJNMTMuNjUgMjIuN2gxMy42djQuNTVoNC41djkuMDdoLTQuNXYxMy42SDQuNmwtLjAyLTkuMSA0LjUyLjAxdi05LjA3aDQuNTZ6Ii8+PHBhdGggZmlsbD0iIzk4OTg5OCIgZD0iTTk5Ljc2IDEzLjY1aDQuNTd2NC41MWg0LjUybDQuNTQtLjAxdjQuNTJoNC41M3Y5LjA3aDQuNTJ2MTguMThoLTQuNTJ2LTQuNTVoLTQuNTN2LTQuNTRoLTQuNTR2LTkuMDdoLTQuNTJ2LTkuMDdoLTQuNTd6Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0ibTEwOC44NSAxOC4xNiA0LjU0LS4wMXY0LjUyaDQuNTN2OS4wN2g0LjUydjkuMDhsLTQuNTIuMDF2LTkuMDdoLTQuNTN2LTkuMDdoLTQuNTR6Ii8+PHBhdGggZmlsbD0iI2U2ZTZlNiIgZD0iTTMxLjc2IDM2LjMydjE4LjFoLTQuNVY1OWgtNC41N3Y0LjUxaC05LjA0VjU5bC00LjU2LS4wMXYtOS4wNmgxOC4xNnYtMTMuNnoiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNOS4wOSA1NC40M2g0LjU2djQuNTZIOS4wOXpNMTMuNjUgNTlsNC41MS0uMDF2NC41MWgtNC41MXoiLz48cGF0aCBmaWxsPSIjZTFlMWUxIiBkPSJNNzcuMSA0OS45Mmg5LjA4djQuNWg5LjA4VjU5aDQuNXYzMS43M2gtOS4wNXY0LjU0aC00LjUzdjQuNWgtNC41MnY0LjU3SDcyLjZ2LTQuNTZoLTQuNTVWOTAuN2gtNC41M3YtNC41M0g1OVY2OC4wNGg0LjUydi05LjA1aDQuNTN2LTQuNTZoOS4wNXoiLz48cGF0aCBmaWxsPSIjZTZlNmU2IiBkPSJNNzcuMSA0OS45Mmg5LjA4djE4LjEyaC00LjUydjQuNTVINzcuMXY0LjVoLTQuNXY0LjU3aC00LjU1djQuNTJINTlsLS4wMS0xOC4xNGg0LjUydi05LjA1aDQuNTN2LTQuNTZoOS4wNXoiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNNzIuNTkgNTQuNDN2NC41NmgtNC41NXYtNC41NnptLTkuMDggNC41Nmg0LjUzdjQuNTFoLTQuNTN6Ii8+PHBhdGggZmlsbD0iIzk4OTg5OCIgZD0iTTk5Ljc3IDcyLjU5djE4LjEzaC05LjA1djQuNTRoLTQuNTR2NC41aC00LjUydjQuNTdINzIuNnYtNC41Nmg0LjV2LTQuNTFoNC41N3YtNC41NGg0LjUydi00LjU0aDQuNTR2LTQuNTJoNC41NFY3Mi42eiIvPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik03Mi41OSA5OS43N2g0LjV2NC41NmgtNC41em0tNC41NS00LjUxaDQuNTV2NC41aC00LjU1eiIvPjxwYXRoIGZpbGw9IiNlMWUxZTEiIGQ9Ik00OS45MiAxOC4xNmgxMy42djQuNTNoNC41MnY0LjU2aDkuMDV2MjcuMTdoLTkuMDVWNTloLTQuNTN2NC41MUg1OWMwLTEuNDguMDQtMy4wMy0uMDMtNC41MWgtNC41M3YtNC41NmgtNC41di00LjVoLTEzLjZ2LTIyLjdoNC41VjIyLjdoOS4xeiIvPjxwYXRoIGZpbGw9IiNlNmU2ZTYiIGQ9Ik02My41MSAyMi43aDQuNTN2NC41NWg5LjA1djI3LjE3aC05LjA1VjU5aC00LjUzdjQuNTFINTljMC0xLjQ4LjA0LTMuMDMtLjAzLTQuNTFoLTQuNTN2LTQuNTZoLTQuNXYtNC41aC0xMy42di00LjU2aDEzLjZ2NC41NUg2My41di0xMy42aDQuNTN2LTQuNTZINjMuNXoiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNNzIuNTkgNDkuOTJoNC41djQuNWgtNC41em0wLTIyLjY3aDQuNXY0LjVoLTQuNXoiLz48cGF0aCBmaWxsPSIjZTFlMWUxIiBkPSJNNTkgODYuMThoNC41bC4wMSA0LjUzaDQuNTN2OS4wNWg0LjU1djQuNTdoNC41djQuNTJoLTQuNXY5LjA4aC00LjU1djQuNTRoLTI3LjJ2LTQuNTRoLTQuNTJWOTAuN2g5LjA1di00LjUzeiIvPjxwYXRoIGZpbGw9IiM5ODk4OTgiIGQ9Ik03Mi41OSAxMDQuMzNoNC41djQuNTJoLTQuNXY5LjA4aC00LjU1djQuNTRoLTI3LjJ2LTQuNTRoLTQuNTJ2LTkuMDhoMzEuNzJ2LTQuNTJ6Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTYzLjUxIDkwLjcxaDQuNTN2NC41NWgtNC41M3oiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNNTkgODYuMThoNC41bC4wMSA0LjUzSDU5eiIvPjxwYXRoIGZpbGw9IiNlNmU2ZTYiIGQ9Ik03Mi41OSA0LjU2aDEzLjU5djQuNTZjMi41Ny0uMTcgNi4zOS0uMDQgOS4wOC0uMDN2MTMuNmgtOS4wOHY0LjU2aC00LjUydjQuNUg3Ny4xdi00LjVoLTkuMDZWMjIuN0g2My41di00LjUyYzAtMS4xOC0uMDctMy40NS4wNy00LjUySDU5di05LjF6Ii8+PHBhdGggZmlsbD0iI2UxZTFlMSIgZD0iTTgxLjY2IDQuNTZoNC41MnY0LjU2YzIuNTctLjE3IDYuMzktLjA0IDkuMDgtLjAzdjEzLjZoLTkuMDhWOS4xaC00LjUyeiIvPjxwYXRoIGZpbGw9IiM5ODk4OTgiIGQ9Ik04Ni4xOCA5LjEyYzIuNTctLjE3IDYuMzktLjA0IDkuMDgtLjAzdjQuNTZIOTAuN1Y5LjE3Yy0xLjM4LjAxLTMuMTguMDctNC41My0uMDUiLz48cGF0aCBmaWxsPSIjZTFlMWUxIiBkPSJNNTguOTkgNC41NmgxMy42djQuNTJoLTQuNTV2OWgtNC4zOGMwLS44NS4wNy0zLjc0LS4wOC00LjQzSDU5eiIvPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik02OC4wNCAyMi43aDQuNTV2NC41NWgtNC41NXptLTQuNTMtNC41M2g0LjUzdjQuNTJoLTQuNTN6Ii8+PC9zdmc+"
                         />
                     </div>
-                    <div class="switcher">
-                        <button
-                            class="round"
-                            id="prevHero"
-                            aria-label="Предыдущий проект"
-                        >
-                            ←</button
-                        ><a
-                            id="featureLink"
-                            href="#cases"
-                            aria-live="polite"
-                        ></a
-                        ><button
-                            class="round"
-                            id="nextHero"
-                            aria-label="Следующий проект"
-                        >
-                            →
+                    <div
+                        class="switcher"
+                        role="group"
+                        aria-label="Проект на обложке"
+                    >
+                        <button id="prevHero" aria-pressed="true">
+                            GoalChain</button
+                        ><button id="nextHero" aria-pressed="false">
+                            TriniTy
                         </button>
                     </div>
                 </div>
@@ -1479,42 +1424,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         id="prev"
                         aria-label="Предыдущая страница"
                     >
-                        ←</button
+                        Назад</button
                     ><button
                         class="round"
                         id="next"
                         aria-label="Следующая страница"
                     >
-                        →
+                        Далее
                     </button>
                 </div>
             </section>
         </main>
         <footer id="contact">
             <div class="wrap">
-                <div class="ending">
-                    <svg
-                        aria-hidden="true"
-                        class="ghost"
-                        viewBox="0 0 12 10"
-                        fill="currentColor"
-                        shape-rendering="crispEdges"
-                    >
-                        <path
-                            d="M3 0h1v1h-1ZM4 0h1v1h-1ZM5 0h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM2 1h1v1h-1ZM3 1h1v1h-1ZM4 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM7 1h1v1h-1ZM8 1h1v1h-1ZM9 1h1v1h-1ZM1 2h1v1h-1ZM2 2h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM5 2h1v1h-1ZM6 2h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM9 2h1v1h-1ZM10 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM5 3h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1ZM11 3h1v1h-1ZM0 4h1v1h-1ZM1 4h1v1h-1ZM2 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM9 4h1v1h-1ZM10 4h1v1h-1ZM11 4h1v1h-1ZM0 5h1v1h-1ZM1 5h1v1h-1ZM2 5h1v1h-1ZM5 5h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM10 5h1v1h-1ZM11 5h1v1h-1ZM0 6h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM5 6h1v1h-1ZM6 6h1v1h-1ZM7 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM10 6h1v1h-1ZM11 6h1v1h-1ZM0 7h1v1h-1ZM1 7h1v1h-1ZM2 7h1v1h-1ZM3 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM6 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM9 7h1v1h-1ZM10 7h1v1h-1ZM11 7h1v1h-1ZM0 8h1v1h-1ZM1 8h1v1h-1ZM3 8h1v1h-1ZM4 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM7 8h1v1h-1ZM8 8h1v1h-1ZM10 8h1v1h-1ZM11 8h1v1h-1ZM0 9h1v1h-1ZM4 9h1v1h-1ZM5 9h1v1h-1ZM6 9h1v1h-1ZM7 9h1v1h-1ZM11 9h1v1h-1Z"
-                        />
-                    </svg>
-                    <h2>Обсудим проект?</h2>
-                </div>
+                <div class="ending"><h2>Обсудим проект?</h2></div>
                 <div class="actions">
                     <a class="primary" href="https://t.me/rozioi"
-                        >Написать в Telegram <b>↗</b></a
+                        >Написать в Telegram</a
                     ><a class="plain" href="https://github.com/Rozioi"
-                        >Открыть GitHub ↗</a
+                        >Открыть GitHub</a
                     >
                 </div>
                 <div class="bottom">
-                    <span>Иван / rozioi</span><a href="#top">Наверх ↑</a>
+                    <span>Иван / rozioi</span><a href="#top">Наверх</a>
                 </div>
             </div>
         </footer>
@@ -1539,7 +1471,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     class="round"
                     aria-label="Предыдущий скриншот"
                 >
-                    ←</button
+                    Назад</button
                 ><button id="zoom" aria-label="Увеличить скриншот">
                     <img alt="" id="big" /></button
                 ><button
@@ -1547,7 +1479,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     class="round"
                     aria-label="Следующий скриншот"
                 >
-                    →
+                    Далее
                 </button>
             </div>
         </dialog>
@@ -2288,10 +2220,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             function showCover(i) {
                 featured = i;
                 $("#feature").classList.toggle("trinity", i === 1);
-                $("#featureLink").textContent = work[i].name + " ↘";
-                $("#featureLink").setAttribute(
-                    "aria-label",
-                    "Перейти к кейсу " + work[i].name,
+                $$(".switcher button").forEach((el, k) =>
+                    el.setAttribute("aria-pressed", String(i === k)),
                 );
                 $$(".device").forEach((el, k) => {
                     const n = i ? [0, 2][k] : [1, 2][k];
@@ -2304,9 +2234,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     el.firstElementChild.alt = labels[i][n];
                 });
             }
-            $("#prevHero").onclick = $("#nextHero").onclick = () =>
-                showCover(1 - featured);
-            $("#featureLink").onclick = () => pick(featured);
+            $$(".switcher button").forEach(
+                (el, i) =>
+                    (el.onclick = () => {
+                        showCover(i);
+                        pick(i);
+                    }),
+            );
             function frame(i, n) {
                 group = i;
                 pos = (n + media[i].length) % media[i].length;
@@ -2424,7 +2358,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                                 url +
                                 '">' +
                                 text +
-                                " ↗</a>",
+                                "</a>",
                         )
                         .join("") +
                     "</div></div>";
@@ -2486,8 +2420,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                                 work[i].desc +
                                 "</span><em>" +
                                 work[i].cat +
-                                '</em><i aria-hidden="true">↗</i></button>',
-                          )
+                                "</em></button>",
+                        )
                         .join("") ||
                     '<p class="empty">Попробуйте другое название или выберите «Все направления».</p>';
                 $("#count").textContent = set.length
