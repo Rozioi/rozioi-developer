@@ -497,7 +497,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .switcher {
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 18px;
+                gap: 0 clamp(4px, 1vw, 16px);
                 margin-top: 14px;
             }
             .round {
@@ -671,6 +671,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             [data-group="2"] {
                 --ratio: 0.52607;
             }
+            [data-group="5"],
             [data-group="3"] {
                 --ratio: 0.46209;
             }
@@ -679,6 +680,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             #feature[data-group="2"] .device {
                 margin-top: 3%;
+            }
+            #feature[data-group="5"] .orb {
+                background-color: #ffcdc1;
             }
             #feature[data-group="3"] .orb {
                 background-color: #f6d1c9;
@@ -1262,7 +1266,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             @media (max-width: 900px) {
                 .switcher {
-                    gap: clamp(4px, 2vw, 14px);
+                    gap: 0 8px;
+                    max-width: 236px;
+                    margin-inline: auto;
                 }
                 .switcher button {
                     font-size: clamp(13px, 3.8vw, 16px);
@@ -1370,7 +1376,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         ><button id="nextHero" aria-pressed="false">
                             TriniTy</button
                         ><button aria-pressed="false">Арсений</button
-                        ><button aria-pressed="false">ГРОШЫ</button>
+                        ><button aria-pressed="false">ГРОШЫ</button
+                        ><button aria-pressed="false">Finance Tracker</button>
                     </div>
                 </div>
             </section>
@@ -1608,16 +1615,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         repos: "",
                     },
                     {
-                        name: "Limit Order Book",
-                        desc: "Симулятор биржевых торгов",
-                        cat: "Системы",
-                        stack: "Python · REST · Server-Sent Events · pytest",
+                        name: "Finance Tracker",
+                        desc: "Личный финансовый трекер",
+                        cat: "Веб",
+                        stack: "React · TypeScript · Zustand",
                         paras: [
-                            "Что произойдёт, если объём заявки больше, чем доступно по лучшей цене? Я собрал симулятор, в котором можно пройти по сделкам и увидеть, как меняется биржевой стакан.",
-                            "Реализовал сопоставление заявок по цене и времени. При одинаковой цене первой исполняется более ранняя заявка. Движок поддерживает частичное исполнение, изменение и отмену. Веб-терминал получает обновления через SSE и показывает сделки и позиции.",
-                            "В локальном прогоне прошли 30 тестов движка и производительности. Обработка 50 000 заранее подготовленных команд заняла 0,1029 секунды. Замер охватывает только работу движка в памяти, без генерации данных, сети и отрисовки.",
+                            "Сделал трекер личных финансов с основной валютой BYN. На главном экране видно, сколько денег осталось и на какие категории уходит больше всего средств.",
+                            "Связал историю операций, аналитику и бюджеты через Zustand. При изменении суммы покупки приложение сразу пересчитывает баланс, доли на диаграмме и остаток лимита.",
+                            "Пользователь выбирает блоки главного экрана и порог уведомлений о расходах. Операции и настройки хранятся в браузере, их можно выгрузить в JSON.",
                         ],
-                        links: [],
+                        links: [["Открыть сайт", "https://finance-tracker-a.vercel.app"]],
                         repos: "",
                     },
                     {
@@ -1647,14 +1654,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         repos: "",
                     },
                     {
-                        name: "Finance Tracker",
-                        desc: "Личный финансовый трекер",
-                        cat: "Веб",
-                        stack: "React · TypeScript · Zustand",
+                        name: "Limit Order Book",
+                        desc: "Симулятор биржевых торгов",
+                        cat: "Системы",
+                        stack: "Python · REST · Server-Sent Events · pytest",
                         paras: [
-                            "Сделал приложение для учёта доходов и расходов в BYN. После каждой операции обновляются баланс, диаграмма расходов и остатки по бюджетам. Пользователь выбирает, какие блоки видеть на главной и когда получать предупреждение о расходах. Настройки и операции сохраняются в браузере через Zustand.",
+                            "Что произойдёт, если объём заявки больше, чем доступно по лучшей цене? Я собрал симулятор, в котором можно пройти по сделкам и увидеть, как меняется биржевой стакан.",
+                            "Реализовал сопоставление заявок по цене и времени. При одинаковой цене первой исполняется более ранняя заявка. Движок поддерживает частичное исполнение, изменение и отмену. Веб-терминал получает обновления через SSE и показывает сделки и позиции.",
+                            "В локальном прогоне прошли 30 тестов движка и производительности. Обработка 50 000 заранее подготовленных команд заняла 0,1029 секунды. Замер охватывает только работу движка в памяти, без генерации данных, сети и отрисовки.",
                         ],
-                        links: [["Открыть сайт", "https://finance-tracker-a.vercel.app"]],
+                        links: [],
                         repos: "",
                     },
                     {
@@ -2320,14 +2329,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             let featured = 0,
                 group = 0,
                 pos = 0;
+            const coverProjects = [0, 1, 2, 3, financeIndex];
             function showCover(i) {
                 featured = i;
                 $("#feature").dataset.group = i;
                 $$(".switcher button").forEach((el, k) =>
-                    el.setAttribute("aria-pressed", String(i === k)),
+                    el.setAttribute("aria-pressed", String(i === coverProjects[k])),
                 );
                 $$(".device").forEach((el, k) => {
-                    const n = i ? [0, 2][k] : [1, 2][k];
+                    const n = i === financeIndex ? [0, 3][k] : i ? [0, 2][k] : [1, 2][k];
                     el.dataset.shot = n;
                     el.setAttribute(
                         "aria-label",
@@ -2340,8 +2350,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             $$(".switcher button").forEach(
                 (el, i) =>
                     (el.onclick = () => {
-                        showCover(i);
-                        pick(i);
+                        pick(coverProjects[i]);
                     }),
             );
             function frame(i, n) {
@@ -2484,6 +2493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 .map((w) => '<button class="pick">' + w.name + "</button>")
                 .join("");
             function pick(i) {
+                if (coverProjects.includes(i)) showCover(i);
                 $$(".pick").forEach((b, k) =>
                     b.setAttribute("aria-pressed", String(i === k)),
                 );
@@ -2573,7 +2583,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     if (list.getBoundingClientRect().top < 0)
                         list.scrollIntoView();
                 };
-            showCover(0);
             pick(0);
             render();
         </script>
